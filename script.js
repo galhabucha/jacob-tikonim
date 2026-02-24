@@ -201,7 +201,7 @@ function setTodayIfEmpty() {
 
 async function sendToGoogleSheet(record) {
   const webhookUrl = SHEET_WEBHOOK_URL.trim();
-  if (!webhookUrl || webhookUrl.includes("https://docs.google.com/spreadsheets/d/1TlmzlTWEqIeIag4zjouDDBJr9tbpLYsmKZ67T2eCWDg/edit?usp=sharing")) {
+  if (!webhookUrl || webhookUrl.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE")) {
     return;
   }
 
@@ -212,15 +212,12 @@ async function sendToGoogleSheet(record) {
     createdAt: record.createdAt,
   };
 
-  const response = await fetch(webhookUrl, {
+  await fetch(webhookUrl, {
     method: "POST",
+    mode: "no-cors",
     headers: {
-      "Content-Type": "application/json",
+      "Content-Type": "text/plain;charset=utf-8",
     },
     body: JSON.stringify(payload),
   });
-
-  if (!response.ok) {
-    throw new Error(`Google Sheet sync failed with status ${response.status}`);
-  }
 }
