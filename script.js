@@ -1,6 +1,6 @@
 ﻿const STORAGE_KEY = "jacob_tikonim_records";
 const EMAIL_KEY = "jacob_tikonim_google_email";
-const SHEET_WEBHOOK_URL = "Phttps://docs.google.com/spreadsheets/d/1TlmzlTWEqIeIag4zjouDDBJr9tbpLYsmKZ67T2eCWDg/edit?gid=0#gid=0";
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz7TSlFRcwMYtYAon_5MR-IieuIsRi8ej8mjaFUOf5mDo-DqVwn7LdZwac5kfU6YQ_a3A/exec";
 
 const form = document.getElementById("record-form");
 const customerInput = document.getElementById("customer-name");
@@ -201,7 +201,7 @@ function setTodayIfEmpty() {
 
 async function sendToGoogleSheet(record) {
   const webhookUrl = SHEET_WEBHOOK_URL.trim();
-  if (!webhookUrl || webhookUrl.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+  if (!webhookUrl || webhookUrl.includes("https://docs.google.com/spreadsheets/d/1TlmzlTWEqIeIag4zjouDDBJr9tbpLYsmKZ67T2eCWDg/edit?usp=sharing")) {
     return;
   }
 
