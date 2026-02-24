@@ -1,5 +1,6 @@
 ﻿const STORAGE_KEY = "jacob_tikonim_records";
 const EMAIL_KEY = "jacob_tikonim_google_email";
+const SHEET_WEBHOOK_URL = "Phttps://docs.google.com/spreadsheets/d/1TlmzlTWEqIeIag4zjouDDBJr9tbpLYsmKZ67T2eCWDg/edit?gid=0#gid=0";
 
 const form = document.getElementById("record-form");
 const customerInput = document.getElementById("customer-name");
@@ -31,19 +32,25 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  records.unshift({
+  const record = {
     id: crypto.randomUUID(),
     customer,
     amount,
     date,
     createdAt: new Date().toISOString(),
-  });
+  };
+
+  records.unshift(record);
 
   saveRecords();
   renderTable();
   form.reset();
   setTodayIfEmpty();
   customerInput.focus();
+
+  sendToGoogleSheet(record).catch((error) => {
+    console.error("Failed to sync record to Google Sheet:", error);
+  });
 });
 
 saveEmailBtn.addEventListener("click", () => {
@@ -189,5 +196,31 @@ function downloadFile(content, fileName, mimeType) {
 function setTodayIfEmpty() {
   if (!dateInput.value) {
     dateInput.value = new Date().toISOString().slice(0, 10);
+  }
+}
+
+async function sendToGoogleSheet(record) {
+  const webhookUrl = SHEET_WEBHOOK_URL.trim();
+  if (!webhookUrl || webhookUrl.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+    return;
+  }
+
+  const payload = {
+    customer: record.customer,
+    amount: record.amount,
+    date: record.date,
+    createdAt: record.createdAt,
+  };
+
+  const response = await fetch(webhookUrl, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Google Sheet sync failed with status ${response.status}`);
   }
 }
