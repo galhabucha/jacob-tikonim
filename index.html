@@ -1,0 +1,74 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacob Tikonim</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Jacob Tikonim</h1>
+    <p class="subtitle">Customer payment tracker</p>
+
+    <section class="card">
+      <h2>Add Record</h2>
+      <form id="record-form" class="form-grid">
+        <label>
+          Customer Name
+          <input id="customer-name" type="text" required />
+        </label>
+        <label>
+          Amount
+          <input id="amount" type="number" min="0" step="0.01" required />
+        </label>
+        <label>
+          Date
+          <input id="date" type="date" required />
+        </label>
+        <button type="submit">Save Record</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Google Account</h2>
+      <div class="account-row">
+        <label class="grow">
+          Google Email
+          <input id="google-email" type="email" placeholder="name@gmail.com" />
+        </label>
+        <button id="save-email" type="button">Save Email</button>
+      </div>
+      <div class="action-row">
+        <button id="open-google" type="button">Open Google With Account</button>
+        <button id="open-sheet" type="button">Open New Google Sheet</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="header-row">
+        <h2>Saved Records</h2>
+        <div class="action-row">
+          <button id="download-csv" type="button">Download CSV</button>
+          <button id="download-json" type="button">Download JSON</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Created</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="records-body"></tbody>
+      </table>
+      <p id="empty-state" class="empty">No records yet.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
