@@ -1,6 +1,6 @@
 ﻿const STORAGE_KEY = "jacob_tikonim_records";
 const EMAIL_KEY = "jacob_tikonim_google_email";
-const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz7TSlFRcwMYtYAon_5MR-IieuIsRi8ej8mjaFUOf5mDo-DqVwn7LdZwac5kfU6YQ_a3A/exec";
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzpTl5-gbHstKmJRXThBVAl802y36NTxlH1qbFs33fvhElMV27hc3opgRlhLBU-TkkR5A/exec";
 
 const form = document.getElementById("record-form");
 const customerInput = document.getElementById("customer-name");
