@@ -3,7 +3,10 @@ const EMAIL_KEY = "jacob_tikonim_google_email";
 const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzpTl5-gbHstKmJRXThBVAl802y36NTxlH1qbFs33fvhElMV27hc3opgRlhLBU-TkkR5A/exec";
 
 const form = document.getElementById("record-form");
+const receiptNumberInput = document.getElementById("receipt-number");
 const customerInput = document.getElementById("customer-name");
+const addressInput = document.getElementById("address");
+const workDetailsInput = document.getElementById("work-details");
 const amountInput = document.getElementById("amount");
 const dateInput = document.getElementById("date");
 const tableBody = document.getElementById("records-body");
@@ -24,7 +27,10 @@ setTodayIfEmpty();
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
+  const receiptNumber = receiptNumberInput.value.trim();
   const customer = customerInput.value.trim();
+  const address = addressInput.value.trim();
+  const workDetails = workDetailsInput.value.trim();
   const amount = Number(amountInput.value);
   const date = dateInput.value;
 
@@ -34,7 +40,10 @@ form.addEventListener("submit", (event) => {
 
   const record = {
     id: crypto.randomUUID(),
+    receiptNumber,
     customer,
+    address,
+    workDetails,
     amount,
     date,
     createdAt: new Date().toISOString(),
@@ -139,7 +148,10 @@ function renderTable() {
 
       return `
         <tr>
+          <td>${escapeHtml(record.receiptNumber)}</td>
           <td>${escapeHtml(record.customer)}</td>
+          <td>${escapeHtml(record.address)}</td>
+          <td>${escapeHtml(record.workDetails)}</td>
           <td>$${amount}</td>
           <td>${escapeHtml(record.date)}</td>
           <td>${escapeHtml(created)}</td>
@@ -163,9 +175,12 @@ function escapeHtml(value) {
 }
 
 function toCsv(items) {
-  const header = ["Customer", "Amount", "Date", "Created At"];
+  const header = ["Receipt Number", "Customer", "Address", "Work Details", "Amount", "Date", "Created At"];
   const rows = items.map((item) => [
+    item.receiptNumber,
     item.customer,
+    item.address,
+    item.workDetails,
     Number(item.amount || 0).toFixed(2),
     item.date,
     item.createdAt,
@@ -206,7 +221,10 @@ async function sendToGoogleSheet(record) {
   }
 
   const payload = {
+    receiptNumber: record.receiptNumber,
     customer: record.customer,
+    address: record.address,
+    workDetails: record.workDetails,
     amount: record.amount,
     date: record.date,
     createdAt: record.createdAt,

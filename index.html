@@ -15,8 +15,20 @@
       <h2>Add Record</h2>
       <form id="record-form" class="form-grid">
         <label>
+          מספר קבלה
+          <input id="receipt-number" type="text" />
+        </label>
+        <label>
           Customer Name
           <input id="customer-name" type="text" required />
+        </label>
+        <label>
+          כתובת
+          <input id="address" type="text" />
+        </label>
+        <label>
+          פירוט עבודה
+          <input id="work-details" type="text" />
         </label>
         <label>
           Amount
@@ -56,7 +68,10 @@
       <table>
         <thead>
           <tr>
+            <th>Receipt Number</th>
             <th>Customer</th>
+            <th>Address</th>
+            <th>Work Details</th>
             <th>Amount</th>
             <th>Date</th>
             <th>Created</th>
