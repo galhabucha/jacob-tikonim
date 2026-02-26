@@ -9,17 +9,17 @@
 <body>
   <main class="container">
     <h1>Jacob Tikonim</h1>
-    <p class="subtitle">Customer payment tracker</p>
+    <p class="subtitle">מעקב תשלומי לקוחות</p>
 
     <section class="card">
-      <h2>Add Record</h2>
+      <h2>הוספת רשומה</h2>
       <form id="record-form" class="form-grid">
         <label>
           מספר קבלה
           <input id="receipt-number" type="text" />
         </label>
         <label>
-          Customer Name
+          שם לקוח
           <input id="customer-name" type="text" required />
         </label>
         <label>
@@ -31,14 +31,14 @@
           <input id="work-details" type="text" />
         </label>
         <label>
-          Amount
+          סכום
           <input id="amount" type="number" min="0" step="0.01" required />
         </label>
         <label>
-          Date
+          תאריך
           <input id="date" type="date" required />
         </label>
-        <button type="submit">Save Record</button>
+        <button type="submit">שמור רשומה</button>
       </form>
     </section>
 
@@ -59,7 +59,7 @@
 
     <section class="card">
       <div class="header-row">
-        <h2>Saved Records</h2>
+        <h2>רשומות שמורות</h2>
         <div class="action-row">
           <button id="download-csv" type="button">Download CSV</button>
           <button id="download-json" type="button">Download JSON</button>
@@ -68,22 +68,23 @@
       <table>
         <thead>
           <tr>
-            <th>Receipt Number</th>
-            <th>Customer</th>
-            <th>Address</th>
-            <th>Work Details</th>
-            <th>Amount</th>
-            <th>Date</th>
-            <th>Created</th>
-            <th>Action</th>
+            <th>מספר קבלה</th>
+            <th>לקוח</th>
+            <th>כתובת</th>
+            <th>פירוט עבודה</th>
+            <th>סכום</th>
+            <th>תאריך</th>
+            <th>נוצר בתאריך</th>
+            <th>פעולה</th>
           </tr>
         </thead>
         <tbody id="records-body"></tbody>
       </table>
-      <p id="empty-state" class="empty">No records yet.</p>
+      <p id="empty-state" class="empty">אין עדיין רשומות.</p>
     </section>
   </main>
 
   <script src="script.js"></script>
 </body>
 </html>
+
